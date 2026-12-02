@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+const faq = [
+  ["Eu mesmo posso fazer a troca?", "Pode, e a concessionária não cobra por isso. A Enel e a Sabesp aceitam o pedido pelo site, aplicativo ou em loja. Este serviço é para quem não tem tempo, não consegue pelo site ou prefere que alguém resolva."],
+  ["Por que precisa de procuração?", "Porque quem vai pedir a troca em seu nome é outra pessoa. As concessionárias exigem procuração com firma reconhecida em cartório, junto com os documentos de quem assina e de quem vai representar."],
+  ["E se tiver conta atrasada no imóvel?", "A troca costuma ser recusada enquanto houver débito em aberto, principalmente na Sabesp. Avisamos antes de começar para você resolver ou negociar a dívida."],
+  ["Quanto tempo leva?", "Depende da concessionária. Depois do pedido aceito, a Enel informa prazo de até 3 dias úteis em área urbana. Avisamos pelo WhatsApp a cada etapa."],
+  ["Preciso usar o app Kitnô?", "Não. Este serviço é separado: você contrata só a troca de titularidade."],
+];
+---
+<Base title="Troca de titularidade de luz e água feita para você · Kitnô" description="Mudou de inquilino ou de casa? Cuidamos da troca de titularidade da conta de luz (Enel ou EDP) e de água (Sabesp) para você. Veja os documentos e peça pelo WhatsApp.">
+<style is:global>
+.tt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;padding:10px 0 40px}
+.price{background:var(--acc);color:#121110;border-radius:20px;padding:20px;margin:0 0 16px}
+.price small{font-weight:800;font-size:13px;letter-spacing:.06em}.price b{display:block;font:700 44px/1.05 var(--num);margin:6px 0}.price p{margin:0;font-size:15.5px}
+.docs{display:grid;gap:12px}
+.dc{background:var(--plane);border:1px solid var(--line);border-radius:16px;padding:16px}
+.dc h3{margin:0 0 8px}.dc ul{margin:0;padding-left:20px;color:var(--mute);font-size:15.5px;display:grid;gap:4px}
+.opts{display:grid;gap:8px}.ck{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--ink);font-size:16px}
+.ck input{width:24px;height:24px;min-height:0;flex:none}
+.req{color:light-dark(#c23a1c,#ff7a59)}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font:700 18px var(--num);cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
+.steps3{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.steps3 li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+.steps3 li::before{content:counter(s);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 15px var(--num)}
+@media (max-width:860px){.tt{grid-template-columns:1fr}}
+</style>
+<div class="w">
+  <h1>Troca de titularidade de luz e água, <mark>feita para você</mark></h1>
+  <p class="lead">Entrou inquilino novo ou você mudou de casa? A gente cuida da troca do nome na conta de luz e de água. Você só manda os documentos.</p>
+
+  <div class="tt">
+    <div>
+      <div class="price"><small>LUZ + ÁGUA</small><b>R$ 350</b><p>Pelas duas trocas: energia (Enel ou EDP) e água (Sabesp). A concessionária não cobra pela troca: o valor é pelo nosso trabalho de fazer tudo por você.</p></div>
+      <h2>Como funciona</h2>
+      <ol class="steps3">
+        <li><span>Você preenche o pedido nesta página e a gente chama no WhatsApp.</span></li>
+        <li><span>Você manda a foto dos documentos e assina a procuração, com firma reconhecida em cartório.</span></li>
+        <li><span>A gente faz o pedido nas concessionárias e avisa quando a conta estiver no nome certo.</span></li>
+      </ol>
+
+      <h2 style="margin-top:28px">Documentos que você vai precisar</h2>
+      <div class="docs">
+        <div class="dc"><h3>De quem vai ficar com a conta</h3><ul><li>RG e CPF (ou CNH)</li><li>Contrato de locação ou documento do imóvel</li><li>Procuração com firma reconhecida (a gente manda pronta para assinar)</li></ul></div>
+        <div class="dc"><h3>Conta de luz (Enel ou EDP)</h3><ul><li>Número da instalação ou do cliente (está na conta)</li><li>Leitura atual do relógio de luz (uma foto serve)</li></ul></div>
+        <div class="dc"><h3>Conta de água (Sabesp)</h3><ul><li>Número do RGI ou código do imóvel (está na conta)</li><li>Contas anteriores pagas ou negociadas</li></ul></div>
+      </div>
+      <p class="note" style="margin-top:10px">A concessionária pode pedir outros documentos em casos específicos. Se isso acontecer, avisamos.</p>
+    </div>
+
+    <form id="tf" novalidate>
+      <p style="margin:0;font:700 22px var(--num)">Pedir a troca</p>
+      <label><span>Seu nome <span class="req" aria-hidden="true">*</span></span><input name="n" autocomplete="name" required maxlength="80"></label>
+      <label><span>WhatsApp com DDD <span class="req" aria-hidden="true">*</span></span><input name="t" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+      <label>Cidade e bairro do imóvel<input name="c" maxlength="60" placeholder="Ex.: São Paulo, Morro Doce"></label>
+      <div class="opts" role="group" aria-label="Quais contas"><span style="font-size:14px;font-weight:700;color:var(--mute)">Quais contas? <span class="req" aria-hidden="true">*</span></span>
+        <label class="ck"><input type="checkbox" name="k" value="Luz" checked> Luz (Enel ou EDP)</label>
+        <label class="ck"><input type="checkbox" name="k" value="Água" checked> Água (Sabesp)</label>
+      </div>
+      <label>Você é<select name="p"><option>Inquilino</option><option>Proprietário</option></select></label>
+      <label>Alguma observação?<input name="o" maxlength="300" placeholder="Ex.: a luz está cortada, tem conta atrasada…"></label>
+      <button class="btn" type="submit" id="go">Quero a troca de titularidade</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <p class="note">Não envie documentos por aqui. Usamos seu nome e WhatsApp só para falar sobre este pedido. Confirmamos pelo WhatsApp se atendemos a sua região. Veja a <a href="/privacidade/">Política de privacidade</a>.</p>
+    </form>
+  </div>
+
+  <section class="faq" aria-labelledby="fq" style="padding-bottom:30px">
+    <h2 id="fq">Dúvidas</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+</div>
+<script is:inline>
+(()=>{
+const SB="https://mcxwnmgcebqzqvhxywbx.supabase.co",K="sb_publishable_WLaDr2155nTegCujYIEwpg_aKyaglH6";
+const f=document.getElementById("tf"),msg=document.getElementById("msg"),go=document.getElementById("go");
+f.addEventListener("submit",async e=>{e.preventDefault();msg.className="msg";msg.textContent="";
+  const n=f.n.value.trim(),t=f.t.value.replace(/\D/g,""),contas=[...f.querySelectorAll("[name=k]:checked")].map(x=>x.value).join(" + ");
+  const err=m=>{msg.className="msg err";msg.textContent=m};
+  if(n.length<2){err("Escreva seu nome.");f.n.focus();return}
+  if(t.length<10||t.length>13){err("Confira o WhatsApp com DDD.");f.t.focus();return}
+  if(!contas){err("Marque pelo menos uma conta.");return}
+  go.disabled=true;go.textContent="Enviando…";
+  try{const r=await fetch(SB+"/rest/v1/rpc/pedir_titularidade",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({n,t,cidade:f.c.value,contas,papel:f.p.value,obs:f.o.value})});
+    const j=await r.json();if(!r.ok||!j.ok)throw new Error((j&&j.erro)||"erro");
+    const d=document.createElement("div");d.className="done";d.setAttribute("role","status");d.innerHTML="<b>Pedido recebido!</b>Vamos chamar você no WhatsApp para combinar os documentos.";f.replaceWith(d)}
+  catch(x){go.disabled=false;go.textContent="Quero a troca de titularidade";err(/nome|WhatsApp|conta|amanhã/.test(x.message)?x.message:"Não deu para enviar. Confira a internet e tente de novo.")}});
+})();
+</script>
+</Base>
