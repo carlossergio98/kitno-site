@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+<Base title="Blog do Kitnô · Aluguel de kitnets sem dor de cabeça" description="Dicas práticas para quem aluga kitnets e casas: cobrança, recibo, contrato, reajuste e organização do aluguel.">
+<div class="w">
+  <h1 style="margin-top:20px">Blog do Kitnô</h1>
+  <p class="lead">Dicas práticas para quem aluga kitnets e casas.</p>
+  <ul class="posts">
+    {posts.map((p) => (
+      <li><a href={`/blog/${p.id}/`}><h3>{p.data.title}</h3><span class="meta">{fmt(p.data.date)}</span><p>{p.data.description}</p></a></li>
+    ))}
+  </ul>
+</div>
+</Base>
