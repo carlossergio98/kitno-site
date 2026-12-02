@@ -7,8 +7,12 @@ const faq = [
   ["Quanto tempo leva?", "Depende da concessionária. Depois do pedido aceito, a Enel informa prazo de até 3 dias úteis em área urbana. Avisamos pelo WhatsApp a cada etapa."],
   ["Preciso usar o app Kitnô?", "Não. Este serviço é separado: você contrata só a troca de titularidade."],
 ];
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "Service", name: "Troca de titularidade de conta de luz e água", serviceType: "Troca de titularidade (Enel, EDP e Sabesp)", provider: { "@id": "https://www.kitno.com.br/#org" }, areaServed: "São Paulo", offers: { "@type": "Offer", price: "350", priceCurrency: "BRL" } },
+  { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+] };
 ---
-<Base title="Troca de titularidade de luz e água feita para você · Kitnô" description="Mudou de inquilino ou de casa? Cuidamos da troca de titularidade da conta de luz (Enel ou EDP) e de água (Sabesp) para você. Veja os documentos e peça pelo WhatsApp.">
+<Base title="Troca de titularidade de luz e água feita para você · Kitnô" description="Mudou de inquilino ou de casa? Cuidamos da troca de titularidade da conta de luz (Enel ou EDP) e de água (Sabesp) para você. Veja os documentos e peça pelo WhatsApp." ld={ld}>
 <style is:global>
 .tt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start;padding:10px 0 40px}
 .price{background:var(--acc);color:#121110;border-radius:20px;padding:20px;margin:0 0 16px}

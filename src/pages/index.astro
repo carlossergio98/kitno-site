@@ -1,7 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+const faq = [["O Kitnô é grátis?", "Sim. Quem tem até 3 imóveis usa todos os recursos de graça, para sempre e sem cartão de crédito. Para 4 imóveis ou mais haverá um plano pago, com preço ainda a definir."], ["Para quem é o Kitnô?", "Para quem aluga kitnets, casas ou apartamentos por conta própria, sem imobiliária, e quer parar de controlar tudo no caderno ou na planilha."], ["Preciso instalar algum aplicativo?", "Não. O Kitnô abre no navegador do celular e pode ser colocado na tela inicial como um app, sem passar pela loja."], ["O que dá para fazer no Kitnô?", "Cobrar pelo WhatsApp com o valor atualizado e o Pix, gerar recibo, contrato, confissão de dívida e vistoria, colher assinatura eletrônica, calcular o reajuste e controlar o caixa do aluguel."], ["Meus dados ficam seguros?", "Cada conta só enxerga os próprios imóveis e inquilinos. Os dados ficam separados dos de qualquer outra conta."]];
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "SoftwareApplication", name: "Kitnô", applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: "https://www.kitno.com.br/", description: "App de gestão de aluguel para donos de kitnets e casas: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica, reajuste e caixa.", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", description: "Grátis para sempre até 3 imóveis" }, publisher: { "@id": "https://www.kitno.com.br/#org" } },
+  { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+] };
 ---
-<Base title="Kitnô · O aluguel das suas kitnets no automático" description="Kitnô é o app para quem aluga kitnets e casas: cobrança, recibo, contrato, Pix e baixa automática do aluguel, tudo pelo celular.">
+<Base title="Kitnô · App para administrar aluguel de kitnets e casas, grátis até 3 imóveis" description="Controle de aluguel pelo celular para quem aluga kitnets e casas sem imobiliária: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica e reajuste. Grátis até 3 imóveis." ld={ld}>
 <div class="w">
 <div class="hero">
     <div>
@@ -62,6 +67,13 @@ import Base from "../layouts/Base.astro";
       <a class="f" href="/gerador-de-recibo-de-aluguel/"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Gerador de recibo de aluguel</h3><p>Preencha, assine com o dedo e mande a imagem no WhatsApp.</p></a>
       <a class="f" href="/calculadora-de-reajuste-de-aluguel/"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"/><path d="M4 21h16"/></svg></div><h3>Calculadora de reajuste</h3><p>Novo valor pelo IPCA, IGP-M, INPC e IGP-DI, e quanto se cobra na sua região.</p></a>
     </div>
+  </div>
+</section>
+
+<section class="hfaq" id="duvidas">
+  <div class="w">
+    <h2>Perguntas frequentes</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
   </div>
 </section>
 
