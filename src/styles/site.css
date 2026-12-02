@@ -83,3 +83,5 @@ nav.top a.lk{white-space:nowrap}@media (max-width:420px){nav.top{gap:2px}nav.top
 .tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools a.f{text-decoration:none;color:inherit;transition:transform .1s}.tools a.f:hover{transform:translateY(-2px)}
 @media (max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:400px){nav.top a.lk.bl{display:none}}
+.rel{margin:28px 0 50px}.rel ul{padding-left:20px;display:grid;gap:6px}.rel a{font-weight:700}
+.hfaq details{border-top:1px solid var(--line);padding:14px 0}.hfaq summary{font:700 18px var(--num);cursor:pointer}.hfaq p{color:var(--mute);margin:10px 0 0}
