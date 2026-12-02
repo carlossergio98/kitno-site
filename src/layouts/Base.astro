@@ -1,0 +1,41 @@
+---
+import "../styles/site.css";
+const { title, description, image = "/icon-512.png", type = "website" } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta name="theme-color" content="#121110">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={type}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={new URL(image, Astro.site)}>
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="w">
+  <header>
+    <a class="brand" href="/" aria-label="Kitnô, página inicial"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#121110" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></i>Kitnô</a>
+    <nav class="top" aria-label="Principal"><a class="lk" href="/blog/">Blog</a><a class="btn ghost" href="https://app.kitno.com.br">Entrar</a></nav>
+  </header>
+</div>
+<slot />
+<div class="w">
+  <footer>
+    <span>© 2026 Kitnô · São Paulo</span>
+    <span><a href="/blog/"><b>Blog</b></a> · Já usa o Kitnô? <a href="https://app.kitno.com.br"><b>Entrar no app</b></a></span>
+  </footer>
+</div>
+</body>
+</html>
