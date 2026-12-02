@@ -72,3 +72,4 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:14.5px;display:flex;flex-
 .boxcta p{font-size:16px;color:var(--mute)}
 nav.top{display:flex;gap:8px;align-items:center}
 nav.top a.lk{font-weight:700;text-decoration:none;padding:10px 12px;border-radius:10px}
+nav.top a.lk{white-space:nowrap}@media (max-width:420px){nav.top{gap:2px}nav.top a.lk{padding:10px 7px;font-size:15px}}
