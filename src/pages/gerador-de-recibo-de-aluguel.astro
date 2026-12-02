@@ -1,7 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 const faq = [
-  ["O que precisa ter num recibo de aluguel?", "Nome de quem pagou e de quem recebeu, o valor em número e por extenso, o mês a que o pagamento se refere, o endereço do imóvel, a data do pagamento e a assinatura de quem recebeu. O gerador já monta tudo isso."],
+  ["Sou obrigado a dar recibo se o inquilino pagou por Pix?", "Sim. A Lei do Inquilinato (Lei 8.245/91, art. 22, inciso VI) obriga o locador a entregar recibo discriminado de cada pagamento e proíbe a quitação genérica. O comprovante do Pix só mostra que o dinheiro saiu da conta: não diz o que foi pago. Em kitnets e outras habitações coletivas, recusar o recibo discriminado do aluguel e encargos pode até ser crime (art. 44, inciso I)."],
+  ["O que precisa ter num recibo de aluguel?", "Nome de quem pagou e de quem recebeu, cada valor separado (aluguel, água, luz, multa, parcela de acordo), o total em número e por extenso, o mês a que o pagamento se refere, o endereço do imóvel, a data e a forma de pagamento e a assinatura de quem recebeu. O gerador já monta tudo isso."],
+  ["O que é quitação genérica?", "É o recibo que diz só algo como 'recebi R$ 900,00 referente a aluguel e despesas', sem separar quanto foi de cada coisa. A lei proíbe esse tipo de recibo porque ele impede o inquilino de saber exatamente o que pagou."],
   ["O recibo feito aqui vale?", "Sim. Recibo de aluguel não precisa de modelo oficial nem de cartório: vale o documento que traz os dados do pagamento e a assinatura de quem recebeu."],
   ["Precisa colocar CPF ou CNPJ?", "Não é obrigatório, mas ajuda. Com o documento de quem recebe, o recibo fica mais completo e serve melhor para o inquilino comprovar o pagamento."],
   ["Meus dados ficam salvos em algum lugar?", "Não. O recibo é montado no seu próprio celular ou computador e nada é enviado para a internet. Só o seu nome e documento ficam guardados neste aparelho, para você não digitar de novo no mês que vem."],
@@ -33,12 +35,14 @@ const ld = {
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .boxcta2{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px}
 .boxcta2 p{margin:0 0 12px;color:inherit}.boxcta2 b{color:#ffe600}
+.lei{background:light-dark(#fff8c2,#2a2610);border:1.5px solid light-dark(#e6cf2e,#5c5214);border-radius:16px;padding:14px 16px;margin:6px 0 10px;font-size:15.5px;line-height:1.5;max-width:860px}
 .faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font:700 18px var(--num);cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
 @media (max-width:860px){.gr{grid-template-columns:1fr}.prev{position:static}}
 </style>
 <div class="w">
   <h1>Gerador de recibo de aluguel <mark>grátis</mark></h1>
   <p class="lead">Preencha, assine com o dedo e mande no WhatsApp. Sem cadastro, e seus dados não saem do seu aparelho.</p>
+  <div class="lei"><b>📌 Recibo é obrigação do locador, mesmo com Pix.</b> A Lei do Inquilinato manda entregar recibo <b>discriminado</b> de cada pagamento, com cada valor separado (aluguel, água, luz…), e proíbe a “quitação genérica” (art. 22, VI). O comprovante do Pix não substitui o recibo.</div>
 
   <div class="gr">
     <form id="rf" novalidate>
@@ -62,6 +66,10 @@ const ld = {
         <div class="two">
           <label>Água (R$)<input name="agua" inputmode="decimal" placeholder="opcional"></label>
           <label>Luz (R$)<input name="luz" inputmode="decimal" placeholder="opcional"></label>
+        </div>
+        <div class="two">
+          <label>Multa e juros (R$)<input name="mj" inputmode="decimal" placeholder="opcional"></label>
+          <label>Condomínio/IPTU (R$)<input name="cond" inputmode="decimal" placeholder="opcional"></label>
         </div>
         <div class="two">
           <label>Data do pagamento<input name="data" type="date"></label>
@@ -136,7 +144,7 @@ function desenha(D){
  c.fillStyle=YEL;rr(X,64,64,64,16);c.fill();c.strokeStyle=INK;c.lineWidth=5;c.lineJoin="round";c.beginPath();c.moveTo(X+14,X+28);c.lineTo(X+32,X+14);c.lineTo(X+50,X+28);c.lineTo(X+50,X+50);c.lineTo(X+14,X+50);c.closePath();c.stroke();
  c.beginPath();c.moveTo(X+27,X+50);c.lineTo(X+27,X+38);c.lineTo(X+37,X+38);c.lineTo(X+37,X+50);c.stroke();
  c.fillStyle=INK;c.font=`700 40px ${N}`;c.fillText("Recibo de aluguel",X+88,108);
- c.fillStyle=MUT;c.font=`500 22px ${N}`;const nn=`Nº ${D.num}`;c.fillText(nn,R-c.measureText(nn).width,104);
+ c.fillStyle=MUT;c.font=`500 22px ${N}`;const nn=`Nº ${D.num}`;c.fillText(nn,R-c.measureText(nn).width,104);c.font=`500 15px ${T}`;c.fillStyle="#9a937a";{const lg="Recibo discriminado · Lei 8.245/91, art. 22, VI";c.fillText(lg,R-c.measureText(lg).width,132)}
  const vy=170;c.fillStyle=YEL;rr(X,vy,R-X,214,28);c.fill();c.fillStyle=INK;fit(brl(tot),560,104,"700",N);c.fillText(brl(tot),X+40,vy+124);
  c.font=`600 22px ${T}`;c.fillStyle="#3b3720";wrapTx(c,extenso(tot),X+40,vy+166,600,28);
  {const cx=R-150,cy=vy+107,r=96;c.save();c.translate(cx,cy);c.rotate(-0.21);c.globalAlpha=.9;c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=6;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();c.lineWidth=2.5;c.beginPath();c.arc(0,0,r-13,0,Math.PI*2);c.stroke();
@@ -150,7 +158,7 @@ function desenha(D){
  for(const l of items){c.fillStyle=INK;c.font=`600 28px ${T}`;c.fillText(l.cat,X,y);const aw=c.measureText(l.cat).width;c.font=`700 28px ${N}`;const v=brl(l.valor),vw=c.measureText(v).width;c.fillText(v,R-vw,y);
   c.fillStyle="#bdb59c";for(let x=X+aw+16;x<R-vw-16;x+=12){c.beginPath();c.arc(x,y-8,2,0,Math.PI*2);c.fill()}y+=48}
  if(items.length>1){c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(X,y-24);c.lineTo(R,y-24);c.stroke();y+=14;c.fillStyle=INK;c.font=`800 30px ${T}`;c.fillText("Total",X,y);c.font=`700 32px ${N}`;const t=brl(tot);c.fillText(t,R-c.measureText(t).width,y)}
- const sy=1120,sg=sigCrop();if(sg){const s=Math.min(520/sg.width,170/sg.height,3),w=sg.width*s,h=sg.height*s;c.drawImage(sg,X+(560-w)/2,sy+38-h,w,h)}
+ const sy=1120,sg=sigCrop();if(sg){const mh=Math.max(60,Math.min(170,sy+38-y-6)),s=Math.min(520/sg.width,mh/sg.height,3),w=sg.width*s,h=sg.height*s;c.drawImage(sg,X+(560-w)/2,sy+38-h,w,h)}
  c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(X,sy+30);c.lineTo(X+560,sy+30);c.stroke();
  c.fillStyle=INK;fit(D.loc,R-X,30,"800",T);c.fillText(D.loc,X,sy+72);
  if(D.doc){const dg=D.doc.replace(/\D/g,""),sub=(dg.length>11?"CNPJ ":"CPF ")+D.doc;c.fillStyle=MUT;fit(sub,R-X,22,"500",T);c.fillText(sub,X,sy+104)}
@@ -164,7 +172,7 @@ function desenha(D){
 const KEY="kitno_gerador";try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k of ["loc","doc","end","im","alu","forma","inq"])if(s[k]&&f[k])f[k].value=s[k]}catch(e){}
 f.ref.value=HOJE.slice(0,7);f.data.value=HOJE;
 let cv=null,nome="recibo.png";
-function dados(){const g=k=>f[k].value.trim();const items=[["Aluguel",val(g("alu"))],["Água",val(g("agua"))],["Luz",val(g("luz"))]].filter(x=>x[1]>0).map(([cat,valor])=>({cat,valor}));
+function dados(){const g=k=>f[k].value.trim();const items=[["Aluguel",val(g("alu"))],["Água",val(g("agua"))],["Luz",val(g("luz"))],["Multa e juros",val(g("mj"))],["Condomínio/IPTU",val(g("cond"))]].filter(x=>x[1]>0).map(([cat,valor])=>({cat,valor}));
  return{loc:g("loc"),doc:g("doc"),inq:g("inq"),end:g("end"),im:g("im"),ref:g("ref"),data:g("data")||HOJE,forma:g("forma"),items,num:g("ref").replace("-","")+"-"+((g("inq")+g("im")).length*97%9000+1000)}}
 async function gerar(quiet){const D=dados(),miss=[];if(!D.loc)miss.push("seu nome");if(!D.inq)miss.push("nome do inquilino");if(!D.end)miss.push("endereço");if(!D.items.length||!val(f.alu.value))miss.push("valor do aluguel");if(!D.ref)miss.push("mês de referência");
  $("#err").textContent=miss.length?"Falta preencher: "+miss.join(", ")+".":"";if(miss.length){if(!quiet)(f.querySelector("input:invalid")||f.loc).focus();return}
