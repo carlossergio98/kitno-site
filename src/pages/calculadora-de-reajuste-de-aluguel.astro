@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+const faq = [
+  ["Como se calcula o reajuste do aluguel?", "Pega-se a variação acumulada do índice escolhido no contrato (IPCA, IGP-M, INPC ou IGP-DI) nos 12 meses antes do aniversário do contrato e aplica-se essa porcentagem sobre o aluguel atual. A calculadora faz essa conta com os números oficiais do Banco Central."],
+  ["Qual índice devo usar?", "O que está escrito no contrato. Se o contrato não fala em índice, o mais comum hoje é o IPCA, que mede a inflação ao consumidor. O IGP-M foi o mais usado por muitos anos, mas oscila mais."],
+  ["De quanto em quanto tempo posso reajustar?", "A Lei do Inquilinato só permite reajuste uma vez a cada 12 meses, contados do início do contrato ou do último reajuste."],
+  ["E se o índice der negativo?", "Alguns contratos dizem que, nesse caso, o aluguel fica igual. Outros aplicam a redução. Vale o que o contrato diz. Na dúvida, muitos proprietários mantêm o valor e conversam com o inquilino."],
+  ["De onde vem a média da região?", "De valores enviados por outros proprietários pela própria calculadora, sem nome nem endereço: só os 5 primeiros números do CEP, o número de cômodos e o valor do aluguel. A média só aparece quando já existem pelo menos 5 valores parecidos na região."],
+];
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebApplication", name: "Calculadora de reajuste de aluguel", url: "https://www.kitno.com.br/calculadora-de-reajuste-de-aluguel/", applicationCategory: "FinanceApplication", operatingSystem: "Qualquer navegador", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" }, inLanguage: "pt-BR" },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ],
+};
+---
+<Base title="Calculadora de reajuste de aluguel: IPCA, IGP-M, INPC e IGP-DI · Kitnô" description="Descubra o novo valor do aluguel com os índices oficiais do Banco Central e compare com o que se cobra na sua região. Grátis e sem cadastro.">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style is:global>
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding:10px 0 40px}
+.cr form{gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.req{color:light-dark(#c23a1c,#ff7a59)}
+.res{display:grid;gap:12px}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ic2{background:var(--plane);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.ic2[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--acc) inset}
+.ic2 small{display:block;color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.04em}
+.ic2 b{display:block;font:700 26px/1.15 var(--num);margin:4px 0 2px}
+.ic2 span{font-size:14px;color:var(--mute)}
+.big{background:var(--acc);color:#121110;border-radius:20px;padding:20px}
+.big small{font-weight:800;font-size:13px;letter-spacing:.06em}
+.big b{display:block;font:700 clamp(38px,8vw,52px)/1.05 var(--num);margin:6px 0}
+.big p{margin:0;font-size:15px}
+.reg{background:var(--plane);border:1px solid var(--line);border-radius:20px;padding:20px}
+.bar{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#c9e8d1,#ffe600 50%,#ffc2b0);margin:38px 0 8px}
+.bar i{position:absolute;top:-7px;width:4px;height:28px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.bar em{position:absolute;top:-30px;font:700 12px Manrope,system-ui,sans-serif;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.lg{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--mute);font-size:14px}
+.ck input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
+.boxcta2{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px}
+.boxcta2 p{margin:0 0 12px;color:inherit}.boxcta2 b{color:#ffe600}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font:700 18px var(--num);cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
+@media (max-width:860px){.cr{grid-template-columns:1fr}}
+</style>
+<div class="w">
+  <h1>Calculadora de reajuste de aluguel</h1>
+  <p class="lead">Veja o novo valor pelo IPCA, IGP-M, INPC e IGP-DI, com os números oficiais do Banco Central, e compare com o que se cobra na sua região.</p>
+
+  <div class="cr">
+    <form id="cf" novalidate>
+      <label><span>Aluguel atual (R$) <span class="req" aria-hidden="true">*</span></span><input name="v" inputmode="decimal" placeholder="800,00" required></label>
+      <label><span>Mês do reajuste <span class="req" aria-hidden="true">*</span></span><input name="m" type="month" required></label>
+      <p class="note">É o mês em que o contrato faz aniversário. A conta usa os 12 meses anteriores.</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
+      <p style="margin:0;font:700 19px var(--num)">Comparar com a região (opcional)</p>
+      <div class="two">
+        <label>CEP do imóvel<input name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code"></label>
+        <label>Cômodos<select name="c"><option value="1">1 (kitnet/estúdio)</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 ou mais</option></select></label>
+      </div>
+      <p class="note" id="cepInfo">Conte os cômodos sem o banheiro. Ex.: quarto e cozinha = 2.</p>
+      <label class="ck"><input type="checkbox" name="share" checked><span>Ajudar outros proprietários enviando, sem nome nem endereço, só o início do CEP, os cômodos e o valor.</span></label>
+      <p class="msg err" id="err" role="alert"></p>
+      <button class="btn" type="submit" id="go">Calcular reajuste</button>
+    </form>
+
+    <div class="res" id="res" aria-live="polite">
+      <div class="big" id="bigBox"><small id="bigLbl">NOVO ALUGUEL PELO IPCA</small><b id="bigV">R$ —</b><p id="bigP">Preencha o aluguel atual e o mês do reajuste.</p></div>
+      <div class="idx" id="idx"></div>
+      <p class="note" id="per"></p>
+      <div class="reg" id="reg" hidden></div>
+      <div class="boxcta2"><p>O Kitnô <b>avisa a data do reajuste</b> de cada contrato e já manda a mensagem pronta para o inquilino. <b>Grátis para sempre até 3 imóveis.</b></p><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=reajuste">Começar grátis</a></div>
+    </div>
+  </div>
+
+  <section class="faq" aria-labelledby="fq">
+    <h2 id="fq">Dúvidas sobre reajuste de aluguel</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+  <p class="note" style="padding-bottom:30px">Índices: Banco Central do Brasil (SGS), séries 433 (IPCA), 189 (IGP-M), 188 (INPC) e 190 (IGP-DI). Conta informativa: confira sempre o que diz o seu contrato.</p>
+</div>
+
+<script is:inline>
+(()=>{
+const SB="https://mcxwnmgcebqzqvhxywbx.supabase.co",K="sb_publishable_WLaDr2155nTegCujYIEwpg_aKyaglH6";
+const $=s=>document.querySelector(s),f=$("#cf");
+const IDX=[["ipca","IPCA"],["igpm","IGP-M"],["inpc","INPC"],["igpdi","IGP-DI"]];
+const MS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pct=n=>(n>=0?"+":"")+n.toFixed(2).replace(".",",")+"%";
+const val=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=parseFloat(s);return isFinite(n)&&n>0?n:0};
+const addM=(k,n)=>{let[y,m]=k.split("-").map(Number);m+=n;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return`${y}-${String(m).padStart(2,"0")}`};
+const lbl=k=>{const[y,m]=k.split("-");return`${MS[+m-1]}/${y}`};
+const hoje=new Date();f.m.value=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,"0")}`;
+let D=null,sel="ipca",geo=null;
+const carregar=fetch(SB+"/functions/v1/indices").then(r=>r.json()).then(j=>{D=j}).catch(()=>{});
+
+function acum(k,mes){const s=(D&&D[k])||{};let fim=addM(mes,-1);let tries=0;while(!(fim in s)&&tries<4){fim=addM(fim,-1);tries++}
+  const meses=[];for(let i=11;i>=0;i--)meses.push(addM(fim,-i));if(meses.some(x=>!(x in s)))return null;
+  const f=meses.reduce((a,x)=>a*(1+s[x]/100),1);return{pct:(f-1)*100,ini:meses[0],fim,atraso:tries}}
+
+function render(){const v=val(f.v.value),m=f.m.value;const box=$("#idx");
+  if(!D){$("#bigP").textContent="Buscando os índices no Banco Central…";return}
+  const R={};for(const[k]of IDX)R[k]=acum(k,m);
+  box.innerHTML=IDX.map(([k,n])=>{const r=R[k];return`<button type="button" class="ic2" data-k="${k}" aria-pressed="${k===sel}"><small>${n}</small><b>${r?pct(r.pct):"—"}</b><span>${r&&v?brl(v*(1+r.pct/100)):"&nbsp;"}</span></button>`}).join("");
+  const r=R[sel],n=IDX.find(x=>x[0]===sel)[1];$("#bigLbl").textContent="NOVO ALUGUEL PELO "+n;
+  if(!r){$("#bigV").textContent="R$ —";$("#bigP").textContent="Ainda não há 12 meses de índice para esse mês.";$("#per").textContent="";return}
+  if(!v){$("#bigV").textContent=pct(r.pct);$("#bigP").textContent="Digite o aluguel atual para ver o novo valor.";}
+  else{const nv=v*(1+r.pct/100),d=nv-v;$("#bigV").textContent=brl(nv);
+    $("#bigP").textContent=r.pct>=0?`Aumento de ${brl(d)} por mês (${pct(r.pct)}).`:`O índice ficou negativo (${pct(r.pct)}). Veja no contrato se o valor diminui ou fica igual.`}
+  $("#per").textContent=`Acumulado de ${lbl(r.ini)} a ${lbl(r.fim)}.`+(r.atraso?" O índice dos meses mais recentes ainda não saiu, por isso a conta usa os últimos 12 meses divulgados.":"")}
+
+$("#idx").addEventListener("click",e=>{const b=e.target.closest(".ic2");if(!b)return;sel=b.dataset.k;render()});
+f.addEventListener("input",e=>{if(e.target.name==="cep")cepBusca();if(D&&(e.target.name==="v"||e.target.name==="m"))render()});
+let ct=null;function cepBusca(){const c=f.cep.value.replace(/\D/g,"");if(c.length>5&&f.cep.value.length<9&&!f.cep.value.includes("-"))f.cep.value=c.slice(0,5)+"-"+c.slice(5,8);clearTimeout(ct);geo=null;if(c.length!==8){$("#cepInfo").textContent="Conte os cômodos sem o banheiro. Ex.: quarto e cozinha = 2.";return}
+  ct=setTimeout(async()=>{try{const j=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(r=>r.json());if(j.erro)throw 0;geo={bairro:j.bairro||"",cidade:j.localidade||"",uf:j.uf||""};$("#cepInfo").textContent=`${geo.bairro?geo.bairro+", ":""}${geo.cidade}/${geo.uf}`}catch(x){$("#cepInfo").textContent="Não achamos esse CEP. Confira os números."}},250)}
+
+async function regiao(v){const c=f.cep.value.replace(/\D/g,""),cm=+f.c.value,box=$("#reg");if(c.length!==8){box.hidden=true;return}
+  box.hidden=false;box.innerHTML="<p class='note'>Buscando valores da região…</p>";
+  const call=(fn,body)=>fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json());
+  try{if(f.share.checked&&v>=150)await call("aluguel_ref_add",{cep:c,bairro:geo?.bairro||null,cidade:geo?.cidade||null,uf:geo?.uf||null,comodos:cm,valor:Math.round(v*100)/100});
+    const r=await call("aluguel_ref_media",{cep:c,comodos:cm});const onde=r.nivel==="cidade"?`em ${r.cidade}`:geo&&geo.bairro?`perto de ${geo.bairro}`:`na região do CEP ${c.slice(0,5)}`;
+    const cmT=cm===1?"1 cômodo":cm===5?"5 cômodos ou mais":cm+" cômodos";
+    if(r.nivel==="pouco"){box.innerHTML=`<h3>Média da região</h3><p>Ainda temos poucos valores ${onde} para imóveis de ${cmT} (${r.n} de 5 necessários).</p><p class="note">Cada proprietário que usa a calculadora ajuda a formar a média. Volte daqui a alguns dias.</p>`;return}
+    const lo=Math.min(r.p25*0.8,v),hi=Math.max(r.p75*1.2,v),pos=x=>Math.max(2,Math.min(98,(x-lo)/(hi-lo)*100));
+    const dif=v?Math.round((v/r.mediana-1)*100):0,frase=!v?"":dif>5?`Seu aluguel está <b>${dif}% acima</b> da mediana.`:dif<-5?`Seu aluguel está <b>${-dif}% abaixo</b> da mediana: há espaço para conversar.`:"Seu aluguel está <b>na média</b> da região.";
+    box.innerHTML=`<h3>Quanto se cobra ${onde}</h3><p>Imóveis de ${cmT}: metade cobra até <b>${brl(r.mediana)}</b>. A maioria fica entre ${brl(r.p25)} e ${brl(r.p75)}.</p>
+      <div class="bar"><i style="left:${pos(r.mediana)}%"></i><em style="left:${pos(r.mediana)}%">mediana</em>${v?`<i style="left:${pos(v)}%;background:#c23a1c"></i><em style="left:${pos(v)}%;top:32px;color:#c23a1c">você</em>`:""}</div>
+      <div class="lg" style="margin-top:22px"><span>${brl(lo)}</span><span>${brl(hi)}</span></div><p style="margin-top:10px">${frase}</p><p class="note">Baseado em ${r.n} valores enviados por proprietários nos últimos 18 meses.</p>`}
+  catch(x){box.innerHTML="<p class='note'>Não deu para buscar a média agora. Tente de novo em instantes.</p>"}}
+
+f.addEventListener("submit",async e=>{e.preventDefault();const v=val(f.v.value);$("#err").textContent=!v?"Digite o aluguel atual.":!f.m.value?"Escolha o mês do reajuste.":"";if($("#err").textContent)return;
+  $("#go").disabled=true;$("#go").textContent="Calculando…";await carregar;$("#go").disabled=false;$("#go").textContent="Calcular reajuste";
+  if(!D){$("#err").textContent="Não deu para buscar os índices no Banco Central. Tente de novo em instantes.";return}
+  render();await regiao(v);if(innerWidth<=860)$("#res").scrollIntoView({behavior:"smooth",block:"start"})});
+carregar.then(render);
+})();
+</script>
+</Base>
