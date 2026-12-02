@@ -1,3 +1,5 @@
 # Kitnô · site
 
-Página de apresentação do Kitnô (www.kitno.com.br). O app fica em app.kitno.com.br.
+Site e blog do Kitnô (www.kitno.com.br), feito em Astro. O app fica em app.kitno.com.br.
+
+Artigos novos: um arquivo `.md` em `src/content/blog/`.
