@@ -3,23 +3,40 @@ import Base from "../../layouts/Base.astro";
 import { getCollection, render } from "astro:content";
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, outros: posts.filter((p) => p.id !== post.id).slice(0, 3).map((p) => ({ id: p.id, title: p.data.title })) } }));
 }
-const { post } = Astro.props;
+const { post, outros } = Astro.props;
 const { Content } = await render(post);
-const data = post.data.date.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const fmt = (d) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const pub = post.data.date.toISOString(), mod = (post.data.updated || post.data.date).toISOString();
+const url = `https://www.kitno.com.br/blog/${post.id}/`;
+const ld = { "@context": "https://schema.org", "@graph": [
+  { "@type": "BlogPosting", headline: post.data.title, description: post.data.description, datePublished: pub, dateModified: mod, inLanguage: "pt-BR", mainEntityOfPage: url, image: "https://www.kitno.com.br/og.png", author: { "@type": "Organization", name: "Kitnô", url: "https://www.kitno.com.br/" }, publisher: { "@id": "https://www.kitno.com.br/#org" } },
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: "https://www.kitno.com.br/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://www.kitno.com.br/blog/" },
+    { "@type": "ListItem", position: 3, name: post.data.title, item: url } ] },
+] };
 ---
-<Base title={`${post.data.title} · Kitnô`} description={post.data.description} type="article">
+<Base title={`${post.data.title} · Kitnô`} description={post.data.description} type="article" published={pub} modified={mod} ld={ld}>
 <div class="w">
   <article class="post">
-    <p class="meta"><a href="/blog/">Blog</a> · {data}</p>
+    <p class="meta"><a href="/">Início</a> › <a href="/blog/">Blog</a> · <time datetime={pub.slice(0, 10)}>{fmt(post.data.date)}</time></p>
     <h1>{post.data.title}</h1>
     <Content />
     <div class="boxcta">
       <h3>O Kitnô faz isso para você</h3>
-      <p>Cobrança, recibo, contrato e baixa do Pix pelo celular. Entre na lista para testar.</p>
-      <a class="btn" href="/#lista">Quero testar</a>
+      <p>Cobrança, recibo, contrato, assinatura eletrônica e controle do aluguel pelo celular. Grátis para sempre até 3 imóveis.</p>
+      <a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=blog">Começar grátis</a>
     </div>
+    <nav class="rel" aria-label="Veja também">
+      <h3>Veja também</h3>
+      <ul>
+        <li><a href="/gerador-de-recibo-de-aluguel/">Gerador de recibo de aluguel grátis</a></li>
+        <li><a href="/calculadora-de-reajuste-de-aluguel/">Calculadora de reajuste de aluguel (IPCA, IGP-M, INPC)</a></li>
+        {outros.map((o) => <li><a href={`/blog/${o.id}/`}>{o.title}</a></li>)}
+      </ul>
+    </nav>
   </article>
 </div>
 </Base>
