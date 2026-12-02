@@ -13,5 +13,6 @@ const fmt = (d) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long"
       <li><a href={`/blog/${p.id}/`}><h3>{p.data.title}</h3><span class="meta">{fmt(p.data.date)}</span><p>{p.data.description}</p></a></li>
     ))}
   </ul>
+  {posts.length === 0 && <p class="lead" style="margin-bottom:56px">Os primeiros artigos chegam em breve.</p>}
 </div>
 </Base>
