@@ -83,6 +83,8 @@ A lei criou uma regra de transição para contratos de prazo determinado assinad
 
 O Kitnô já soma tudo o que você recebe de aluguel no mês e no ano e calcula o carnê-leão. Assim você sabe, a qualquer momento, quanto falta para os R$ 240 mil.
 
+Precisa de um recibo agora? Use o [gerador de recibo de aluguel grátis](/gerador-de-recibo-de-aluguel/). Para saber o novo valor do aluguel, veja a [calculadora de reajuste](/calculadora-de-reajuste-de-aluguel/).
+
 ---
 
 *Este texto é informativo e não substitui a orientação de um contador ou advogado tributarista. As regras da reforma ainda estão sendo regulamentadas e os valores são corrigidos pela inflação. Atualizado em dezembro de 2026.*
