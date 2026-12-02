@@ -1,0 +1,185 @@
+---
+import Base from "../layouts/Base.astro";
+const faq = [
+  ["O que precisa ter num recibo de aluguel?", "Nome de quem pagou e de quem recebeu, o valor em número e por extenso, o mês a que o pagamento se refere, o endereço do imóvel, a data do pagamento e a assinatura de quem recebeu. O gerador já monta tudo isso."],
+  ["O recibo feito aqui vale?", "Sim. Recibo de aluguel não precisa de modelo oficial nem de cartório: vale o documento que traz os dados do pagamento e a assinatura de quem recebeu."],
+  ["Precisa colocar CPF ou CNPJ?", "Não é obrigatório, mas ajuda. Com o documento de quem recebe, o recibo fica mais completo e serve melhor para o inquilino comprovar o pagamento."],
+  ["Meus dados ficam salvos em algum lugar?", "Não. O recibo é montado no seu próprio celular ou computador e nada é enviado para a internet. Só o seu nome e documento ficam guardados neste aparelho, para você não digitar de novo no mês que vem."],
+  ["Posso mandar o recibo pelo WhatsApp?", "Pode. O recibo sai como imagem. No celular, o botão Enviar abre o WhatsApp direto. No computador, baixe a imagem e anexe na conversa."],
+];
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebApplication", name: "Gerador de recibo de aluguel grátis", url: "https://www.kitno.com.br/gerador-de-recibo-de-aluguel/", applicationCategory: "BusinessApplication", operatingSystem: "Qualquer navegador", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" }, inLanguage: "pt-BR" },
+    { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ],
+};
+---
+<Base title="Gerador de recibo de aluguel grátis, pronto para o WhatsApp · Kitnô" description="Preencha, assine com o dedo e mande o recibo de aluguel em imagem pelo WhatsApp. Grátis, sem cadastro e sem enviar seus dados para a internet.">
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style is:global>
+.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;padding:10px 0 50px}
+.gr form{gap:14px}
+.gr fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.gr legend{font:700 19px var(--num);margin:0 0 4px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.req{color:light-dark(#c23a1c,#ff7a59)}
+.sigw{border:1.5px dashed var(--line);border-radius:14px;background:light-dark(#fff,#faf8f2);touch-action:none;position:relative}
+.sigw canvas{display:block;width:100%;height:150px;cursor:crosshair}
+.sigw span{position:absolute;left:14px;bottom:10px;font-size:13px;color:#8a8470;pointer-events:none}
+.linkb{background:none;border:0;color:var(--mute);text-decoration:underline;font:600 14px Manrope,sans-serif;cursor:pointer;padding:6px 0;justify-self:start}
+.prev{position:sticky;top:16px;display:grid;gap:12px}
+.prev img{width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fbf8ef;aspect-ratio:4/5}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boxcta2{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px}
+.boxcta2 p{margin:0 0 12px;color:inherit}.boxcta2 b{color:#ffe600}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font:700 18px var(--num);cursor:pointer}.faq p{color:var(--mute);margin:10px 0 0}
+@media (max-width:860px){.gr{grid-template-columns:1fr}.prev{position:static}}
+</style>
+<div class="w">
+  <h1>Gerador de recibo de aluguel <mark>grátis</mark></h1>
+  <p class="lead">Preencha, assine com o dedo e mande no WhatsApp. Sem cadastro, e seus dados não saem do seu aparelho.</p>
+
+  <div class="gr">
+    <form id="rf" novalidate>
+      <fieldset>
+        <legend>Quem recebe</legend>
+        <label><span>Seu nome completo <span class="req" aria-hidden="true">*</span></span><input name="loc" autocomplete="name" required></label>
+        <label>CPF ou CNPJ (opcional)<input name="doc" inputmode="numeric"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Quem pagou e qual imóvel</legend>
+        <label><span>Nome do inquilino <span class="req" aria-hidden="true">*</span></span><input name="inq" required></label>
+        <label><span>Endereço do imóvel <span class="req" aria-hidden="true">*</span></span><input name="end" placeholder="Rua das Flores, 120 - São Paulo/SP" required></label>
+        <label>Nome do imóvel (opcional)<input name="im" placeholder="Ex.: Casa 3, Kitnet 2"></label>
+      </fieldset>
+      <fieldset>
+        <legend>O pagamento</legend>
+        <div class="two">
+          <label><span>Aluguel (R$) <span class="req" aria-hidden="true">*</span></span><input name="alu" inputmode="decimal" placeholder="800,00" required></label>
+          <label><span>Mês de referência <span class="req" aria-hidden="true">*</span></span><input name="ref" type="month" required></label>
+        </div>
+        <div class="two">
+          <label>Água (R$)<input name="agua" inputmode="decimal" placeholder="opcional"></label>
+          <label>Luz (R$)<input name="luz" inputmode="decimal" placeholder="opcional"></label>
+        </div>
+        <div class="two">
+          <label>Data do pagamento<input name="data" type="date"></label>
+          <label>Forma<select name="forma"><option>PIX</option><option>Dinheiro</option><option>Transferência</option><option>Depósito</option><option>Boleto</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Assinatura (opcional)</legend>
+        <div class="sigw"><canvas id="sig" aria-label="Espaço para assinar com o dedo ou o mouse"></canvas><span id="sigH">Assine aqui com o dedo</span></div>
+        <button type="button" class="linkb" id="sigC">Apagar assinatura</button>
+      </fieldset>
+      <p class="msg err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Gerar recibo</button>
+      <p class="note">Nada do que você digita é enviado para a internet.</p>
+    </form>
+
+    <div class="prev" id="prev">
+      <img id="img" alt="Prévia do recibo de aluguel">
+      <div class="acts"><button class="btn" id="bEnv" type="button">Enviar no WhatsApp</button><button class="btn ghost" id="bBx" type="button">Baixar imagem</button></div>
+      <div class="boxcta2"><p>Quer que o recibo <b>saia sozinho todo mês</b>, junto com a cobrança e o controle de quem pagou?</p><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=gerador">Testar o Kitnô de graça</a></div>
+    </div>
+  </div>
+
+  <section class="faq" aria-labelledby="fq">
+    <h2 id="fq">Dúvidas sobre recibo de aluguel</h2>
+    {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+</div>
+
+<script is:inline>
+(()=>{
+const $=s=>document.querySelector(s),f=$("#rf");
+const brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const val=s=>{s=String(s||"").replace(/[^\d,.-]/g,"");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");const n=parseFloat(s);return isFinite(n)&&n>0?Math.round(n*100)/100:0};
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const mExt=k=>{const[y,m]=k.split("-");return`${MES[+m-1]}/${y}`};
+const fmtD=iso=>{const[y,m,d]=String(iso).split("-");return d?`${d}/${m}/${y}`:""};
+const pad=n=>String(n).padStart(2,"0"),hoje=new Date(),HOJE=`${hoje.getFullYear()}-${pad(hoje.getMonth()+1)}-${pad(hoje.getDate())}`;
+function extenso(v){
+  const U=["","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"],D=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"],C=["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
+  const a9=n=>{if(n===100)return"cem";const c=Math.floor(n/100),r=n%100,p=[];if(c)p.push(C[c]);if(r<20){if(r)p.push(U[r])}else p.push(D[Math.floor(r/10)]+(r%10?" e "+U[r%10]:""));return p.join(" e ")};
+  const reais=Math.floor(v+1e-9),cent=Math.round((v-reais)*100),p=[];const mil=Math.floor(reais/1000),r=reais%1000;
+  if(mil)p.push(mil===1?"mil":a9(mil)+" mil");if(r)p.push(a9(r));
+  let s=p.join(r&&(r<100||r%100===0)&&mil?" e ":" ");if(reais)s+=reais===1?" real":" reais";
+  if(cent)s+=(reais?" e ":"")+a9(cent)+(cent===1?" centavo":" centavos");return s||"zero reais";
+}
+function wrapTx(c,t,x,y,w,lh){const ws=String(t).split(" ");let l="";for(const p of ws){const tt=l?l+" "+p:p;if(c.measureText(tt).width>w&&l){c.fillText(l,x,y);y+=lh;l=p}else l=tt}if(l)c.fillText(l,x,y);return y+lh}
+
+/* assinatura com o dedo */
+const sc=$("#sig"),sx=sc.getContext("2d");let sigOn=false,drawing=false,last=null;
+function sizeSig(){const r=sc.getBoundingClientRect(),d=window.devicePixelRatio||1;const old=sigOn?sc.toDataURL():null;sc.width=r.width*d;sc.height=r.height*d;sx.setTransform(d,0,0,d,0,0);sx.lineWidth=2.6;sx.lineCap="round";sx.lineJoin="round";sx.strokeStyle="#1a2a6c";if(old){const i=new Image();i.onload=()=>sx.drawImage(i,0,0,r.width,r.height);i.src=old}}
+sizeSig();addEventListener("resize",sizeSig);
+const pt=e=>{const r=sc.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+sc.addEventListener("pointerdown",e=>{drawing=true;last=pt(e);sc.setPointerCapture(e.pointerId);sigOn=true;$("#sigH").hidden=true});
+sc.addEventListener("pointermove",e=>{if(!drawing)return;const p=pt(e);sx.beginPath();sx.moveTo(last.x,last.y);sx.lineTo(p.x,p.y);sx.stroke();last=p});
+const up=()=>{if(drawing){drawing=false;if(cv)gerar(true)}};sc.addEventListener("pointerup",up);sc.addEventListener("pointercancel",up);
+$("#sigC").onclick=()=>{sx.clearRect(0,0,sc.width,sc.height);sigOn=false;$("#sigH").hidden=false;if(cv)gerar(true)};
+function sigCrop(){if(!sigOn)return null;const w=sc.width,h=sc.height,d=sx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<=x0)return null;const o=document.createElement("canvas");o.width=x1-x0+8;o.height=y1-y0+8;o.getContext("2d").drawImage(sc,x0-4,y0-4,o.width,o.height,0,0,o.width,o.height);return o}
+
+/* desenho do recibo (mesmo visual do app) */
+function desenha(D){
+ const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+ const T='Manrope,system-ui,sans-serif',N='"Space Grotesk",Manrope,system-ui,sans-serif',INK="#121110",MUT="#6b6553",LINE="#e3ddcb",YEL="#FFE600",GOLD="#F2B705";
+ const items=D.items,tot=items.reduce((s,l)=>s+l.valor,0),X=72,R=W-72;
+ const rr=(x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
+ const ls=v=>{if("letterSpacing" in c)c.letterSpacing=v};
+ const lab=(t,x,y)=>{c.fillStyle=MUT;c.font=`700 19px ${T}`;ls("2px");c.fillText(t.toUpperCase(),x,y);ls("0px")};
+ const fit=(t,max,size,w,fn)=>{let s=size;c.font=`${w} ${s}px ${fn}`;while(c.measureText(t).width>max&&s>14){s--;c.font=`${w} ${s}px ${fn}`}};
+ c.fillStyle="#FBF8EF";c.fillRect(0,0,W,H);
+ c.fillStyle=YEL;rr(X,64,64,64,16);c.fill();c.strokeStyle=INK;c.lineWidth=5;c.lineJoin="round";c.beginPath();c.moveTo(X+14,X+28);c.lineTo(X+32,X+14);c.lineTo(X+50,X+28);c.lineTo(X+50,X+50);c.lineTo(X+14,X+50);c.closePath();c.stroke();
+ c.beginPath();c.moveTo(X+27,X+50);c.lineTo(X+27,X+38);c.lineTo(X+37,X+38);c.lineTo(X+37,X+50);c.stroke();
+ c.fillStyle=INK;c.font=`700 40px ${N}`;c.fillText("Recibo de aluguel",X+88,108);
+ c.fillStyle=MUT;c.font=`500 22px ${N}`;const nn=`Nº ${D.num}`;c.fillText(nn,R-c.measureText(nn).width,104);
+ const vy=170;c.fillStyle=YEL;rr(X,vy,R-X,214,28);c.fill();c.fillStyle=INK;fit(brl(tot),560,104,"700",N);c.fillText(brl(tot),X+40,vy+124);
+ c.font=`600 22px ${T}`;c.fillStyle="#3b3720";wrapTx(c,extenso(tot),X+40,vy+166,600,28);
+ {const cx=R-150,cy=vy+107,r=96;c.save();c.translate(cx,cy);c.rotate(-0.21);c.globalAlpha=.9;c.strokeStyle=INK;c.fillStyle=INK;c.lineWidth=6;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();c.lineWidth=2.5;c.beginPath();c.arc(0,0,r-13,0,Math.PI*2);c.stroke();
+  c.textAlign="center";c.font=`700 54px ${N}`;c.fillText("PAGO",0,18);c.font=`700 18px ${T}`;c.fillText(fmtD(D.data),0,52);c.font=`800 15px ${T}`;ls("3px");c.fillText("KITNÔ",0,-40);ls("0px");c.textAlign="left";c.restore()}
+ let y=vy+214+68;c.fillStyle=INK;c.font=`500 30px ${T}`;const im=D.im||"";
+ y=wrapTx(c,`Recebi de ${D.inq} a quantia acima, referente ao aluguel de ${mExt(D.ref)}${im?" do imóvel "+im:""}.`,X,y,R-X,42);
+ y+=22;const col2=X+(R-X)/2+10;lab("Imóvel",X,y);lab("Pago em",col2,y);y+=40;c.fillStyle=INK;const imv=im||"Endereço abaixo";fit(imv,(R-X)/2-30,30,"700",N);c.fillText(imv,X,y);
+ const pg=`${fmtD(D.data)}${D.forma?" · "+D.forma:""}`;fit(pg,(R-X)/2-20,30,"700",N);c.fillText(pg,col2,y);
+ y+=26;c.fillStyle=MUT;c.font=`500 21px ${T}`;y=wrapTx(c,D.end,X,y+8,R-X,28);
+ y+=18;c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(X,y);c.lineTo(R,y);c.stroke();y+=50;
+ for(const l of items){c.fillStyle=INK;c.font=`600 28px ${T}`;c.fillText(l.cat,X,y);const aw=c.measureText(l.cat).width;c.font=`700 28px ${N}`;const v=brl(l.valor),vw=c.measureText(v).width;c.fillText(v,R-vw,y);
+  c.fillStyle="#bdb59c";for(let x=X+aw+16;x<R-vw-16;x+=12){c.beginPath();c.arc(x,y-8,2,0,Math.PI*2);c.fill()}y+=48}
+ if(items.length>1){c.strokeStyle=INK;c.lineWidth=2;c.beginPath();c.moveTo(X,y-24);c.lineTo(R,y-24);c.stroke();y+=14;c.fillStyle=INK;c.font=`800 30px ${T}`;c.fillText("Total",X,y);c.font=`700 32px ${N}`;const t=brl(tot);c.fillText(t,R-c.measureText(t).width,y)}
+ const sy=1120,sg=sigCrop();if(sg){const s=Math.min(520/sg.width,170/sg.height,3),w=sg.width*s,h=sg.height*s;c.drawImage(sg,X+(560-w)/2,sy+38-h,w,h)}
+ c.strokeStyle=INK;c.lineWidth=2.5;c.beginPath();c.moveTo(X,sy+30);c.lineTo(X+560,sy+30);c.stroke();
+ c.fillStyle=INK;fit(D.loc,R-X,30,"800",T);c.fillText(D.loc,X,sy+72);
+ if(D.doc){const dg=D.doc.replace(/\D/g,""),sub=(dg.length>11?"CNPJ ":"CPF ")+D.doc;c.fillStyle=MUT;fit(sub,R-X,22,"500",T);c.fillText(sub,X,sy+104)}
+ const py=1262;c.fillStyle="#efe9d6";for(let x=0;x<=W;x+=36){c.beginPath();c.arc(x,py,9,0,Math.PI*2);c.fill()}
+ c.fillStyle=INK;c.fillRect(0,py+18,W,H-py-18);
+ {const t1="Recibo feito com ",t2="Kitnô",t3="  ·  kitno.com.br";c.font=`500 22px ${T}`;const w1=c.measureText(t1).width,w3=c.measureText(t3).width;c.font=`800 22px ${T}`;const w2=c.measureText(t2).width;
+  const x0=(W-(32+w1+w2+w3))/2,yy=py+66;c.fillStyle=YEL;rr(x0,yy-19,22,22,6);c.fill();c.fillStyle="#a8a391";c.font=`500 22px ${T}`;c.fillText(t1,x0+32,yy);c.fillStyle="#F4F1E6";c.font=`800 22px ${T}`;c.fillText(t2,x0+32+w1,yy);c.fillStyle=GOLD;c.font=`600 22px ${T}`;c.fillText(t3,x0+32+w1+w2,yy)}
+ return cv}
+
+/* formulário */
+const KEY="kitno_gerador";try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");for(const k of ["loc","doc","end","im","alu","forma","inq"])if(s[k]&&f[k])f[k].value=s[k]}catch(e){}
+f.ref.value=HOJE.slice(0,7);f.data.value=HOJE;
+let cv=null,nome="recibo.png";
+function dados(){const g=k=>f[k].value.trim();const items=[["Aluguel",val(g("alu"))],["Água",val(g("agua"))],["Luz",val(g("luz"))]].filter(x=>x[1]>0).map(([cat,valor])=>({cat,valor}));
+ return{loc:g("loc"),doc:g("doc"),inq:g("inq"),end:g("end"),im:g("im"),ref:g("ref"),data:g("data")||HOJE,forma:g("forma"),items,num:g("ref").replace("-","")+"-"+((g("inq")+g("im")).length*97%9000+1000)}}
+async function gerar(quiet){const D=dados(),miss=[];if(!D.loc)miss.push("seu nome");if(!D.inq)miss.push("nome do inquilino");if(!D.end)miss.push("endereço");if(!D.items.length||!val(f.alu.value))miss.push("valor do aluguel");if(!D.ref)miss.push("mês de referência");
+ $("#err").textContent=miss.length?"Falta preencher: "+miss.join(", ")+".":"";if(miss.length){if(!quiet)(f.querySelector("input:invalid")||f.loc).focus();return}
+ try{await document.fonts.ready}catch(e){}cv=desenha(D);$("#img").src=cv.toDataURL("image/png");nome=`recibo-${D.ref}-${D.inq.split(" ")[0].toLowerCase()}.png`;
+ try{localStorage.setItem(KEY,JSON.stringify({loc:D.loc,doc:D.doc,end:D.end,im:D.im,alu:f.alu.value,forma:D.forma,inq:D.inq}))}catch(e){}
+ if(!quiet&&innerWidth<=860)$("#prev").scrollIntoView({behavior:"smooth",block:"start"})}
+f.addEventListener("submit",e=>{e.preventDefault();gerar(false)});
+const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+const baixar=async()=>{const a=document.createElement("a");a.href=URL.createObjectURL(await blob());a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+$("#bBx").onclick=async()=>{if(!cv)await gerar(false);if(cv)baixar()};
+$("#bEnv").onclick=async()=>{if(!cv)await gerar(false);if(!cv)return;const file=new File([await blob()],nome,{type:"image/png"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:"Segue o recibo do aluguel."})}catch(e){}}else{await baixar();$("#err").textContent="Imagem baixada. Agora anexe no WhatsApp."}};
+/* exemplo inicial */
+(async()=>{try{await document.fonts.ready}catch(e){}const ex={loc:"Seu nome aqui",doc:"",inq:"Nome do inquilino",end:"Rua Exemplo, 100 - São Paulo/SP",im:"Casa 1",ref:HOJE.slice(0,7),data:HOJE,forma:"PIX",items:[{cat:"Aluguel",valor:800}],num:"EXEMPLO"};
+ $("#img").src=desenha(ex).toDataURL("image/png");if(f.loc.value&&f.inq.value&&f.alu.value&&f.end.value)gerar(true)})();
+})();
+</script>
+</Base>
