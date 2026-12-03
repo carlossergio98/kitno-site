@@ -1,24 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-const faq = [["O Kitnô é grátis?", "Sim. Quem tem até 3 imóveis usa todos os recursos de graça, para sempre e sem cartão de crédito. Para 4 imóveis ou mais haverá um plano pago, com preço ainda a definir."], ["Para quem é o Kitnô?", "Para quem aluga kitnets, casas ou apartamentos por conta própria, sem imobiliária, e quer parar de controlar tudo no caderno ou na planilha."], ["Preciso instalar algum aplicativo?", "Não. O Kitnô abre no navegador do celular e pode ser colocado na tela inicial como um app, sem passar pela loja."], ["O que dá para fazer no Kitnô?", "Cobrar pelo WhatsApp com o valor atualizado e o Pix, gerar recibo, contrato, confissão de dívida e vistoria, colher assinatura eletrônica, calcular o reajuste e controlar o caixa do aluguel."], ["Meus dados ficam seguros?", "Cada conta só enxerga os próprios imóveis e inquilinos. Os dados ficam separados dos de qualquer outra conta."]];
+const faq = [["O Kitnô é grátis?", "Sim. Quem tem até 3 imóveis usa todos os recursos de graça, para sempre e sem cartão de crédito. Para 4 imóveis ou mais haverá um plano pago, com preço ainda a definir."], ["Para quem é o Kitnô?", "Para quem aluga kitnets, casas ou apartamentos por conta própria, sem imobiliária, e quer parar de controlar tudo no caderno ou na planilha."], ["Preciso instalar algum aplicativo?", "Não. O Kitnô abre no navegador do celular e pode ser colocado na tela inicial como um app, sem passar pela loja."], ["O que dá para fazer no Kitnô?", "Cobrar pelo WhatsApp com o valor atualizado e o Pix, gerar recibo, contrato, confissão de dívida, termo de acordo e vistoria com fotos, colher assinatura eletrônica, agendar reparos, controlar a caução, calcular o reajuste e acompanhar o caixa do aluguel."], ["A assinatura eletrônica do Kitnô vale?", "A assinatura é feita pelo celular, com registro de IP, aparelho, data e hora, e o documento final traz um código de verificação. A lei brasileira aceita assinatura eletrônica quando as partes concordam com ela (MP 2.200-2/2001, art. 10, § 2º), e o contrato do Kitnô já traz essa concordância. Não é assinatura gov.br nem com certificado digital."], ["Preciso ter conta no banco Cora?", "Não. Sem o Cora você marca o pagamento com um toque. Com o Cora ligado, o Kitnô reconhece o Pix e dá baixa sozinho."], ["Dá para cuidar de imóveis em nome de outra pessoa?", "Sim. Você pode cadastrar mais de um locador, por exemplo seus pais, e assinar como procurador. Cada recibo e contrato sai no nome certo."], ["Meus dados ficam seguros?", "Cada conta só enxerga os próprios imóveis e inquilinos. Os dados ficam separados dos de qualquer outra conta."]];
 const ld = { "@context": "https://schema.org", "@graph": [
-  { "@type": "SoftwareApplication", name: "Kitnô", applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: "https://www.kitno.com.br/", description: "App de gestão de aluguel para donos de kitnets e casas: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica, reajuste e caixa.", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", description: "Grátis para sempre até 3 imóveis" }, publisher: { "@id": "https://www.kitno.com.br/#org" } },
+  { "@type": "SoftwareApplication", name: "Kitnô", applicationCategory: "BusinessApplication", operatingSystem: "Web, Android, iOS", url: "https://www.kitno.com.br/", description: "App de gestão de aluguel para donos de kitnets e casas: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica, vistoria com fotos, agenda de reparos, reajuste e caixa.", inLanguage: "pt-BR", offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", description: "Grátis para sempre até 3 imóveis" }, publisher: { "@id": "https://www.kitno.com.br/#org" } },
   { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ] };
 ---
-<Base title="Kitnô · App para administrar aluguel de kitnets e casas, grátis até 3 imóveis" description="Controle de aluguel pelo celular para quem aluga kitnets e casas sem imobiliária: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica e reajuste. Grátis até 3 imóveis." ld={ld}>
+<Base title="Kitnô · App para administrar aluguel de kitnets e casas, grátis até 3 imóveis" description="Controle de aluguel pelo celular para quem aluga kitnets e casas sem imobiliária: cobrança no WhatsApp, recibo, contrato com assinatura eletrônica, vistoria com fotos e reajuste. Grátis até 3 imóveis." ld={ld}>
 <div class="w">
 <div class="hero">
     <div>
       <h1>O aluguel das suas kitnets <mark>no automático</mark></h1>
-      <p class="lead">Cobrança, recibo, contrato e Pix pelo celular. O Kitnô avisa quem pagou, quem atrasou e o que fazer agora, sem planilha e sem caderninho.</p>
-      <div class="cta"><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=home">Começar grátis</a><a class="btn ghost" href="#como">Ver como funciona</a></div>
-      <p class="free"><b>Grátis para sempre</b> para quem tem até 3 imóveis. Sem cartão de crédito.</p>
+      <p class="lead">Cobrança, recibo, contrato, vistoria e assinatura pelo celular. Todo dia de manhã o Kitnô avisa quem vence hoje, quem atrasou e o que fazer, sem planilha e sem caderninho.</p>
+      <div class="cta"><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=home">Quero começar grátis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#recursos">Ver o que o app faz</a></div><ul class="safe"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Sem cartão de crédito</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Pronto em 2 minutos</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Seus dados só seus</li></ul>
+      <p class="free"><b>Grátis para sempre</b> para quem tem até 3 imóveis. Não é teste de 7 dias.</p>
       
       <ul class="tick">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Feito por quem administra kitnets todo mês</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Funciona no celular, sem instalar pela loja</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Seus dados separados dos de qualquer outra conta</li>
       </ul>
     </div>
     <div class="phone" role="img" aria-label="Tela inicial do Kitnô com o total recebido no mês, o próximo passo e os avisos (dados de exemplo)">
@@ -38,12 +37,37 @@ const ld = { "@context": "https://schema.org", "@graph": [
     <h2>Tudo o que o dono de kitnet faz todo mês, num lugar só</h2>
     <p class="lead">Menos tempo conferindo extrato e digitando recibo. Mais tempo para o que importa.</p>
     <div class="grid">
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg></div><h3>Cobrança pronta no WhatsApp</h3><p>A mensagem já sai com o nome, o valor atualizado com multa e juros e o Pix copia e cola. Você só toca em enviar.</p></div>
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Recibo e contrato em segundos</h3><p>Recibo em imagem para mandar na conversa. Contrato, confissão de dívida e vistoria gerados em PDF com os dados da casa.</p></div>
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/></svg></div><h3>Baixa automática do Pix</h3><p>Ligado à conta do banco, o Kitnô reconhece o Pix do inquilino e marca o mês como pago sozinho. Hoje funciona com o Cora.</p></div>
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 14 6 8z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Avisos no celular</h3><p>Aluguel recebido, quem vence hoje e quem atrasou. Um resumo de manhã, só quando há algo para fazer.</p></div>
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>Cadastro do inquilino por link</h3><p>Você manda um link, o inquilino preenche os dados e fotografa o documento. A ficha e o contrato já saem preenchidos.</p></div>
-      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"/><path d="M4 21h16"/></svg></div><h3>Reajuste e caixa sob controle</h3><p>O app avisa a data do reajuste e calcula pelo IPCA, IGP-M ou INPC. Entradas e despesas de cada imóvel ficam no caixa do mês.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></svg></div><h3>Cobrança de um toque</h3><p>O app monta a fila do dia: quem vence hoje, em 3 dias e quem atrasou. A mensagem sai com nome, valor e Pix. Você só confirma no WhatsApp.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 14 6 8z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Aviso às 8h com nomes<span class="novo">NOVO</span></h3><p>"Hoje é dia da Marina pagar." Todo dia de manhã, no celular: quem vence, quem atrasou e os reparos do dia.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Recibo bonito e dentro da lei</h3><p>Recibo discriminado (aluguel, água, multa) em imagem para mandar na conversa, como pede a Lei do Inquilinato.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><h3>Contrato com assinatura eletrônica</h3><p>Contrato, confissão de dívida e termo de acordo gerados com os dados da casa. O inquilino assina com o dedo pelo celular, com registro de IP, data e hora.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></div><h3>Vistoria com foto de cada item<span class="novo">NOVO</span></h3><p>Tomada, porta, ralo, torneira: cada item com estado e foto. Na saída, o laudo mostra sozinho o que piorou desde a entrada.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Agenda de reparos<span class="novo">NOVO</span></h3><p>Marque o dia do conserto e a lista do que comprar. O app lembra na véspera e lança o custo no caixa quando ficar pronto.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/></svg></div><h3>Baixa automática do Pix</h3><p>Ligado à conta do banco, o Kitnô reconhece o Pix do inquilino e marca o mês como pago sozinho. Hoje funciona com o Cora.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.6 5 3 5 1.6 5 3.5-2.2 3.2-5 3.2-5-1.3-5-3.2"/></svg></div><h3>Caução parcelada sob controle<span class="novo">NOVO</span></h3><p>Caução à vista, parcelada ou mista. A parcela entra sozinha no pagamento do mês até completar.</p></div>
+      <div class="f"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l6-6 4 4 6-8"/><path d="M4 21h16"/></svg></div><h3>Reajuste e caixa do mês</h3><p>Avisa a data do reajuste e calcula pelo IPCA, IGP-M ou INPC. Entradas e despesas de cada imóvel no caixa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>Do caderninho para o automático</h2>
+    <div class="vs">
+      <div class="antes"><h3>Sem o Kitnô</h3><ul><li>Lembrar de cabeça quem vence em qual dia</li><li>Conferir extrato do banco um por um</li><li>Recibo escrito à mão ou nenhum recibo</li><li>Contrato copiado de modelo da internet</li><li>Vistoria sem foto e discussão na saída</li></ul></div>
+      <div class="com"><h3>Com o Kitnô</h3><ul><li>Aviso às 8h com o nome de quem paga hoje</li><li>Pix reconhecido e mês marcado como pago</li><li>Recibo discriminado pronto para o WhatsApp</li><li>Contrato com seus dados e assinatura pelo celular</li><li>Laudo com foto de cada item e comparação na saída</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="w">
+    <h2>Feito em cima da Lei do Inquilinato</h2>
+    <p class="lead">Os modelos já seguem as regras da Lei 8.245/91. Se quiser, revise com o seu advogado.</p>
+    <div class="lei">
+      <div><b>Recibo discriminado</b><p>Aluguel, água e multa separados no recibo, como manda o art. 22, VI.</p></div>
+      <div><b>Caução até 3 aluguéis</b><p>O app não deixa passar do limite do art. 38 e cobra o aluguel do jeito certo para cada garantia.</p></div>
+      <div><b>Contrato de 30 meses</b><p>Prazo padrão que dá mais segurança na hora de pedir o imóvel de volta.</p></div>
     </div>
   </div>
 </section>
@@ -70,6 +94,15 @@ const ld = { "@context": "https://schema.org", "@graph": [
   </div>
 </section>
 
+<section class="fim">
+  <div class="w">
+    <h2>Seu próximo aluguel já pode chegar com recibo pronto</h2>
+    <p class="lead" style="margin:0 auto 6px">Cadastre a primeira casa hoje. Se não gostar, é só parar de usar.</p>
+    <div class="cta"><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=fim">Criar minha conta grátis<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <ul class="safe"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Sem cartão de crédito</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Pronto em 2 minutos</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>Seus dados só seus</li></ul>
+  </div>
+</section>
+
 <section class="hfaq" id="duvidas">
   <div class="w">
     <h2>Perguntas frequentes</h2>
@@ -81,9 +114,9 @@ const ld = { "@context": "https://schema.org", "@graph": [
   <div class="w join">
     <div>
       <h2>Até 3 imóveis, o Kitnô é grátis. Para sempre.</h2>
-      <p class="lead">Não é teste de 7 dias. Quem tem até 3 imóveis usa tudo de graça: cobrança no WhatsApp, recibo, contrato, reajuste e caixa.</p>
+      <p class="lead">Não é teste de 7 dias. Quem tem até 3 imóveis usa tudo de graça: cobrança no WhatsApp, recibo, contrato, assinatura eletrônica, vistoria, reparos, reajuste e caixa.</p>
       <div class="plans">
-        <div class="plan on"><small>GRÁTIS PARA SEMPRE</small><b>Até 3 imóveis</b><p>Todos os recursos do app, sem cartão de crédito.</p><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=planos">Começar grátis</a></div>
+        <div class="plan on"><small>GRÁTIS PARA SEMPRE</small><b>Até 3 imóveis</b><p>Todos os recursos do app, sem cartão de crédito.</p><a class="btn" href="https://app.kitno.com.br/?cadastro=1&origem=planos">Começar grátis agora<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         <div class="plan"><small>PLANO COMPLETO</small><b>4 imóveis ou mais</b><p>Preço em breve. Deixe seu contato ao lado e saiba primeiro, com desconto de quem chegou antes.</p></div>
       </div>
     </div>
