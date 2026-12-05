@@ -60,5 +60,23 @@ const org = { "@context": "https://schema.org", "@graph": [
     <span><a href="/gerador-de-recibo-de-aluguel/"><b>Gerador de recibo grátis</b></a> · <a href="/calculadora-de-reajuste-de-aluguel/"><b>Calculadora de reajuste</b></a> · <a href="/troca-de-titularidade/"><b>Troca de titularidade</b></a> · <a href="/termos/">Termos</a> · <a href="/privacidade/">Privacidade</a> · <a href="/blog/"><b>Blog</b></a> · Já usa o Kitnô? <a href="https://app.kitno.com.br"><b>Entrar no app</b></a></span>
   </footer>
 </div></div>
+<script is:inline>(()=>{
+/* movimento do site: as seções aparecem conforme a pessoa rola e os números contam do zero. Sem JavaScript ou com "reduzir movimento", tudo já aparece parado. */
+var rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+if(rm||!("IntersectionObserver" in window))return;
+var d=document,R=d.documentElement;R.classList.add("mv");
+var alvo=[].slice.call(d.querySelectorAll("section h2,section h2+p,section .grid>*,.vs>*,.leis>*,.steps>*,.safe>li,section details,.fim .btn,.phone"));
+alvo.forEach(function(e){var i=0,p=e.previousElementSibling;while(p&&i<6){i++;p=p.previousElementSibling}e.classList.add("rv");e.style.transitionDelay=(Math.min(i,5)*70)+"ms"});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+alvo.forEach(function(e){io.observe(e)});
+/* segurança: se algo não disparar em 4 s, mostra tudo */
+setTimeout(function(){alvo.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add("in")})},4000);
+var fmt=function(n){return Math.round(n).toLocaleString("pt-BR")};
+var conta=function(e){var to=+e.dataset.count,pre=e.dataset.pre||"",suf=e.dataset.suf||"",t0=performance.now(),D=1400,rg=e.closest("[data-ring]");
+  var f=function(t){var k=Math.min(1,(t-t0)/D),v=to*(1-Math.pow(1-k,3));e.textContent=pre+fmt(v)+suf;if(rg)rg.style.setProperty("--rp",(+rg.dataset.ring*(1-Math.pow(1-k,3)))+"%");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+var nums=[].slice.call(d.querySelectorAll("[data-count]"));nums.forEach(function(e){e.textContent=(e.dataset.pre||"")+"0"+(e.dataset.suf||"")});[].slice.call(d.querySelectorAll("[data-ring]")).forEach(function(r){r.style.setProperty("--rp","0%")});
+var io2=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){conta(x.target);io2.unobserve(x.target)}})},{threshold:.6});
+nums.forEach(function(e){io2.observe(e)});
+})();</script>
 </body>
 </html>
